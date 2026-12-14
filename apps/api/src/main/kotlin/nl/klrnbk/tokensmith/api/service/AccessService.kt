@@ -1,21 +1,18 @@
-package nl.klrnbk.tokensmith
+package nl.klrnbk.tokensmith.api.service
 
+import nl.klrnbk.tokensmith.providers.clients.AuthentikClient
+import nl.klrnbk.tokensmith.providers.clients.models.Application
 import org.springframework.http.HttpStatus
-import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.oauth2.jwt.Jwt
-import org.springframework.stereotype.Component
-import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
+import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
 
-const val GROUP_PREFIX = "tokensmith-"
-const val ADMIN_GROUP = "${GROUP_PREFIX}admins"
+private const val GROUP_PREFIX = "tokensmith-"
+private const val ADMIN_GROUP = "${GROUP_PREFIX}admins"
 
 /** A group `tokensmith-<slug>` opts an application in and lets its members use it. */
-@Component
-class Access(private val authentik: Authentik) {
+@Service
+class AccessService(private val authentik: AuthentikClient) {
     fun applications(user: Jwt): List<Application> {
         val mine = user.getClaimAsStringList("groups").orEmpty().toSet()
         return authentik.groupNames(GROUP_PREFIX)
@@ -31,20 +28,5 @@ class Access(private val authentik: Authentik) {
             group in authentik.groupNames(group)
         return (if (allowed) authentik.application(slug) else null)
             ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "No such application")
-    }
-}
-
-data class AppView(val slug: String, val name: String)
-
-@RestController
-@RequestMapping("/v1/apps")
-class AppController(private val access: Access, private val history: History) {
-    @GetMapping
-    fun list(@AuthenticationPrincipal user: Jwt) = access.applications(user).map { AppView(it.slug, it.name) }
-
-    @GetMapping("/{slug}/history")
-    fun history(@AuthenticationPrincipal user: Jwt, @PathVariable slug: String): List<HistoryEntry> {
-        access.require(user, slug)
-        return history.latest(slug)
     }
 }

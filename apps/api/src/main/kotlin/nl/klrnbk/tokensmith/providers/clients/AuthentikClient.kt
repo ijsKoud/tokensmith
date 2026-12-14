@@ -1,6 +1,12 @@
-package nl.klrnbk.tokensmith
+package nl.klrnbk.tokensmith.providers.clients
 
-import com.fasterxml.jackson.annotation.JsonAlias
+import nl.klrnbk.tokensmith.api.models.Tokens
+import nl.klrnbk.tokensmith.config.TokensmithProperties
+import nl.klrnbk.tokensmith.providers.clients.models.Application
+import nl.klrnbk.tokensmith.providers.clients.models.Discovery
+import nl.klrnbk.tokensmith.providers.clients.models.GroupPage
+import nl.klrnbk.tokensmith.providers.clients.models.Provider
+import nl.klrnbk.tokensmith.providers.clients.models.ProviderPage
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Component
@@ -11,31 +17,8 @@ import org.springframework.web.client.RestClientResponseException
 import org.springframework.web.client.body
 import org.springframework.web.server.ResponseStatusException
 
-data class Group(val name: String)
-data class Pagination(val next: Int = 0)
-data class GroupPage(val pagination: Pagination, val results: List<Group>)
-data class Application(val slug: String, val name: String, val provider: Int?)
-
-data class Provider(
-    @JsonAlias("client_id") val clientId: String,
-    // Only present when the service account may change this provider.
-    @JsonAlias("client_secret") val clientSecret: String? = null,
-    @JsonAlias("client_type") val clientType: String = "confidential",
-)
-
-data class ProviderRef(@JsonAlias("assigned_application_slug") val applicationSlug: String?)
-data class ProviderPage(val results: List<ProviderRef>)
-data class Discovery(@JsonAlias("scopes_supported") val scopes: List<String>)
-
-data class Tokens(
-    @JsonAlias("access_token") val accessToken: String,
-    @JsonAlias("id_token") val idToken: String? = null,
-    @JsonAlias("expires_in") val expiresIn: Long? = null,
-    val scope: String? = null,
-)
-
 @Component
-class Authentik(private val properties: TokensmithProperties, builder: RestClient.Builder) {
+class AuthentikClient(private val properties: TokensmithProperties, builder: RestClient.Builder) {
     val url = properties.authentikUrl.trimEnd('/')
     private val public = builder.clone().baseUrl(url).build()
     private val api = builder.clone().baseUrl("$url/api/v3")

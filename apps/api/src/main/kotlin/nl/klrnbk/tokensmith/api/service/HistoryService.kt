@@ -1,23 +1,21 @@
-package nl.klrnbk.tokensmith
+package nl.klrnbk.tokensmith.api.service
 
-import org.slf4j.LoggerFactory
-import org.springframework.jdbc.core.simple.JdbcClient
-import org.springframework.scheduling.annotation.Scheduled
-import org.springframework.security.oauth2.jwt.Jwt
-import org.springframework.stereotype.Component
 import java.time.Duration
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
-
-enum class TokenType { M2M, USER }
-
-data class HistoryEntry(val username: String, val app: String, val type: TokenType, val scopes: String, val createdAt: Instant)
+import nl.klrnbk.tokensmith.api.models.HistoryEntry
+import nl.klrnbk.tokensmith.providers.datasource.models.TokenType
+import org.slf4j.LoggerFactory
+import org.springframework.jdbc.core.simple.JdbcClient
+import org.springframework.scheduling.annotation.Scheduled
+import org.springframework.security.oauth2.jwt.Jwt
+import org.springframework.stereotype.Service
 
 private fun Instant.utc() = OffsetDateTime.ofInstant(this, ZoneOffset.UTC)
 
-@Component
-class History(private val db: JdbcClient) {
+@Service
+class HistoryService(private val db: JdbcClient) {
     private val log = LoggerFactory.getLogger(javaClass)
 
     /** Never receives the token itself. */
