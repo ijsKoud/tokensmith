@@ -2,7 +2,8 @@ package nl.klrnbk.tokensmith.providers.clients.models
 
 import com.fasterxml.jackson.annotation.JsonAlias
 
-data class Provider(
+/** The OAuth2 settings of an application, needed to ask for its tokens. */
+data class AuthentikProvider(
     @JsonAlias("client_id") val clientId: String,
     // Only present when the service account may change this provider.
     @JsonAlias("client_secret") val clientSecret: String? = null,

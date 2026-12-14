@@ -1,7 +1,7 @@
 package nl.klrnbk.tokensmith.api.service
 
 import nl.klrnbk.tokensmith.providers.clients.AuthentikClient
-import nl.klrnbk.tokensmith.providers.clients.models.Application
+import nl.klrnbk.tokensmith.providers.clients.models.AuthentikApplication
 import org.springframework.http.HttpStatus
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.stereotype.Service
@@ -13,7 +13,7 @@ private const val ADMIN_GROUP = "${GROUP_PREFIX}admins"
 /** A group `tokensmith-<slug>` opts an application in and lets its members use it. */
 @Service
 class AccessService(private val authentik: AuthentikClient) {
-    fun applications(user: Jwt): List<Application> {
+    fun applications(user: Jwt): List<AuthentikApplication> {
         val mine = user.getClaimAsStringList("groups").orEmpty().toSet()
         return authentik.groupNames(GROUP_PREFIX)
             .filter { it != ADMIN_GROUP && (ADMIN_GROUP in mine || it in mine) }
@@ -21,7 +21,7 @@ class AccessService(private val authentik: AuthentikClient) {
     }
 
     /** 404 for both "does not exist" and "not yours", so slugs cannot be probed. */
-    fun require(user: Jwt, slug: String): Application {
+    fun require(user: Jwt, slug: String): AuthentikApplication {
         val mine = user.getClaimAsStringList("groups").orEmpty()
         val group = GROUP_PREFIX + slug
         val allowed = group != ADMIN_GROUP && (ADMIN_GROUP in mine || group in mine) &&

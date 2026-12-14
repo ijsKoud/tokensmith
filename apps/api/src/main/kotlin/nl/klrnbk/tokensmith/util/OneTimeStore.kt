@@ -1,4 +1,4 @@
-package nl.klrnbk.tokensmith.api.service
+package nl.klrnbk.tokensmith.util
 
 import java.security.SecureRandom
 import java.time.Duration

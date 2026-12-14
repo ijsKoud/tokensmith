@@ -18,6 +18,10 @@ Every route needs `Authorization: Bearer <token of the tokensmith front-end>`, e
 
 Without `scopes` you get every scope the application offers. `offline_access` is always removed, so there are no refresh tokens.
 
+## Code layout
+
+In `apps/api`: `api/controller` (HTTP and Swagger docs), `api/facade` (the flow of a request), `api/service` (the rules), `api/models` (what the API accepts and returns, `*Request` and `*Response`), `providers/clients` (Authentik; its answers are `Authentik*` models), `providers/datasource` (history), `util`.
+
 ## Set up Authentik
 
 These steps follow Authentik 2026.8.6's source and have **not been run against a live instance yet**.

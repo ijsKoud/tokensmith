@@ -2,7 +2,7 @@ package nl.klrnbk.tokensmith.api.service
 
 import java.time.Duration
 import java.time.Instant
-import nl.klrnbk.tokensmith.api.models.HistoryEntry
+import nl.klrnbk.tokensmith.api.models.HistoryEntryResponse
 import nl.klrnbk.tokensmith.providers.datasource.models.HistoryModel
 import nl.klrnbk.tokensmith.providers.datasource.models.TokenType
 import nl.klrnbk.tokensmith.providers.datasource.repositories.HistoryRepository
@@ -22,8 +22,8 @@ class HistoryService(private val repository: HistoryRepository) {
         repository.save(HistoryModel(username, app, type, scopes.take(2000)))
     }
 
-    fun latest(app: String): List<HistoryEntry> = repository.findTop200ByAppOrderByCreatedAtDesc(app)
-        .map { HistoryEntry(it.username, it.app, it.type, it.scopes, it.createdAt) }
+    fun latest(app: String): List<HistoryEntryResponse> = repository.findTop200ByAppOrderByCreatedAtDesc(app)
+        .map { HistoryEntryResponse(it.username, it.app, it.type, it.scopes, it.createdAt) }
 
     @Scheduled(cron = "0 0 3 * * *")
     fun cleanUp() {
