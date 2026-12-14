@@ -1,0 +1,23 @@
+server.port: 8080
+
+spring:
+  application.name: tokensmith-api
+  datasource.url: ${JDBC_URL}
+  sql.init.mode: always # schema.sql is safe to run on every start
+  security.oauth2.resourceserver.jwt:
+    issuer-uri: ${OIDC_ISSUER} # the provider of the tokensmith front-end
+    audiences: ${OIDC_CLIENT_ID}
+
+tokensmith:
+  authentik-url: ${AUTHENTIK_URL}
+  api-token: ${AUTHENTIK_API_TOKEN}
+  public-url: ${PUBLIC_URL} # where the browser reaches this API, for the /v1/callback redirect URI
+  frontend-url: ${FRONTEND_CALLBACK_URL} # receives ?code= or ?error= after a user login
+
+klrnbk:
+  swagger.title: tokensmith
+  security.unauthenticated-routes: ["/v1/callback"] # guarded by the single-use state
+
+management:
+  endpoint.health.probes.enabled: true # /actuator/health/{liveness,readiness} for the k8s probes
+  endpoints.web.exposure.include: health
