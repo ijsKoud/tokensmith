@@ -1,8 +1,11 @@
-plugins { id("buildlogic.spring-service") }
+plugins {
+    id("buildlogic.spring-service")
+    id("buildlogic.spring-jpa")
+}
 
 dependencies {
     implementation(project(":packages:security"))
-    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
     implementation("tools.jackson.module:jackson-module-kotlin")
     runtimeOnly("org.postgresql:postgresql")

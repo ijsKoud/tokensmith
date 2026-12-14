@@ -3,7 +3,9 @@ server.port: 8080
 spring:
   application.name: tokensmith-api
   datasource.url: ${JDBC_URL}
-  sql.init.mode: always # schema.sql is safe to run on every start
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
   security.oauth2.resourceserver.jwt:
     issuer-uri: ${OIDC_ISSUER} # the provider of the tokensmith front-end
     audiences: ${OIDC_CLIENT_ID}
