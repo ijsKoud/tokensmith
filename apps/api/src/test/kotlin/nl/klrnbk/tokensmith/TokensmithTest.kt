@@ -152,4 +152,15 @@ class TokensmithTest {
         inspect("${parts[0]}.${parts[1]}.${parts[2].reversed()}", "FAIL", "PASS", "PASS")
         inspect(token(60_000, "https://evil.example/application/o/shop/"), "SKIPPED", "PASS", "FAIL")
     }
+
+    @Test
+    fun `swagger describes responses and error examples`() {
+        val docs = mvc.get("/v3/api-docs").andReturn().response.contentAsString
+        for (detail in listOf("No such application", "Unknown or expired code", "Not a signed JWT", "Unknown or expired login")) {
+            assertContains(docs, detail)
+        }
+        for (response in listOf("ApplicationResponse", "HistoryEntryResponse", "TokenResponse", "UserLoginResponse", "InspectTokenResponse")) {
+            assertContains(docs, "#/components/schemas/$response")
+        }
+    }
 }
