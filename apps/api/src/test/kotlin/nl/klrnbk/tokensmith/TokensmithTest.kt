@@ -126,4 +126,30 @@ class TokensmithTest {
         claim(code, "dev").andExpect { jsonPath("$.idToken") { value("it") } }
         claim(code, "dev").andExpect { status { isNotFound() } }
     }
+
+    @Test
+    fun `inspect shows the token and reports each check`() {
+        fun token(expiresIn: Long, issuer: String = "$url/application/o/shop/") =
+            SignedJWT(
+                JWSHeader.Builder(JWSAlgorithm.RS256).keyID("k1").build(),
+                JWTClaimsSet.Builder().issuer(issuer).expirationTime(Date(System.currentTimeMillis() + expiresIn)).build(),
+            ).apply { sign(RSASSASigner(key)) }.serialize()
+
+        fun inspect(token: String, signature: String, expiry: String, issuer: String) =
+            mvc.post("/v1/inspect") {
+                with(developer)
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"token":"$token"}"""
+            }.andExpect {
+                jsonPath("$.checks.signature.result") { value(signature) }
+                jsonPath("$.checks.expiry.result") { value(expiry) }
+                jsonPath("$.checks.issuer.result") { value(issuer) }
+            }
+
+        inspect(token(60_000), "PASS", "PASS", "PASS")
+        inspect(token(-60_000), "PASS", "FAIL", "PASS")
+        val parts = token(60_000).split('.')
+        inspect("${parts[0]}.${parts[1]}.${parts[2].reversed()}", "FAIL", "PASS", "PASS")
+        inspect(token(60_000, "https://evil.example/application/o/shop/"), "SKIPPED", "PASS", "FAIL")
+    }
 }
