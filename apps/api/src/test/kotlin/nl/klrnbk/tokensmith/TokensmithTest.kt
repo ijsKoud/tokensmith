@@ -96,4 +96,34 @@ class TokensmithTest {
         mvc.get("/v1/apps/vault/history") { with(developer) }.andExpect { status { isNotFound() } }
         mvc.get("/v1/apps").andExpect { status { isUnauthorized() } }
     }
+
+    @Test
+    fun `machine token is returned and recorded without the token`() {
+        mvc.post("/v1/apps/shop/tokens/m2m") { with(developer) }.andExpect { jsonPath("$.accessToken") { value("at") } }
+        val history = mvc.get("/v1/apps/shop/history") { with(developer) }.andReturn().response.contentAsString
+        assertContains(history, "\"type\":\"M2M\"")
+        assertEquals(false, "\"at\"" in history)
+    }
+
+    @Test
+    fun `user token reaches only the user who started the login, once`() {
+        fun login(): String {
+            val started = mvc.post("/v1/apps/shop/tokens/user") { with(developer) }.andReturn().response.contentAsString
+            val authorize = UriComponentsBuilder.fromUriString(started.substringAfter(":\"").substringBefore('"')).build()
+            assertEquals("S256", authorize.queryParams.getFirst("code_challenge_method"))
+            val state = authorize.queryParams.getFirst("state")!!
+            val location = mvc.get("/v1/callback?code=abc&state=$state").andReturn().response.getHeader("Location")!!
+            mvc.get("/v1/callback?code=abc&state=$state").andExpect { status { isBadRequest() } }
+            return location.substringAfter("code=")
+        }
+        fun claim(code: String, sub: String) = mvc.post("/v1/tokens/claim") {
+            with(user(sub, "tokensmith-shop"))
+            contentType = MediaType.APPLICATION_JSON
+            content = """{"code":"$code"}"""
+        }
+        claim(login(), "someone-else").andExpect { status { isNotFound() } }
+        val code = login()
+        claim(code, "dev").andExpect { jsonPath("$.idToken") { value("it") } }
+        claim(code, "dev").andExpect { status { isNotFound() } }
+    }
 }
