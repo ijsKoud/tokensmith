@@ -2,7 +2,7 @@ package nl.klrnbk.tokensmith.api.service
 
 import java.time.Duration
 import java.time.Instant
-import nl.klrnbk.tokensmith.api.models.HistoryEntryResponse
+import nl.klrnbk.tokensmith.api.models.responses.HistoryEntryResponse
 import nl.klrnbk.tokensmith.providers.datasource.models.HistoryModel
 import nl.klrnbk.tokensmith.providers.datasource.models.TokenType
 import nl.klrnbk.tokensmith.providers.datasource.repositories.HistoryRepository

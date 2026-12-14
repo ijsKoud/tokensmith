@@ -7,8 +7,8 @@ import nl.klrnbk.tokensmith.api.controller.docs.InternalErrorResponse
 import nl.klrnbk.tokensmith.api.controller.docs.NotAJwtResponse
 import nl.klrnbk.tokensmith.api.controller.docs.UnauthorizedResponse
 import nl.klrnbk.tokensmith.api.facade.InspectFacade
-import nl.klrnbk.tokensmith.api.models.InspectTokenRequest
-import nl.klrnbk.tokensmith.api.models.InspectTokenResponse
+import nl.klrnbk.tokensmith.api.models.requests.InspectTokenRequest
+import nl.klrnbk.tokensmith.api.models.responses.InspectTokenResponse
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController

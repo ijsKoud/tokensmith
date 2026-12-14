@@ -1,12 +1,12 @@
 package nl.klrnbk.tokensmith.providers.clients
 
 import nl.klrnbk.tokensmith.config.TokensmithProperties
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikApplication
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikGroupPage
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikOpenIdConfiguration
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikProvider
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikProviderPage
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikTokenResponse
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikApplication
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikGroupPage
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikOpenIdConfiguration
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikProvider
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikProviderPage
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikTokenResponse
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Component

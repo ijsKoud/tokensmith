@@ -1,7 +1,7 @@
 package nl.klrnbk.tokensmith.api.service
 
 import nl.klrnbk.tokensmith.providers.clients.AuthentikClient
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikApplication
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikApplication
 import org.springframework.http.HttpStatus
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.stereotype.Service

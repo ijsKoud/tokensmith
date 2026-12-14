@@ -2,13 +2,13 @@ package nl.klrnbk.tokensmith.api.service
 
 import java.security.MessageDigest
 import java.util.Base64
-import nl.klrnbk.tokensmith.api.models.TokenResponse
+import nl.klrnbk.tokensmith.api.models.responses.TokenResponse
 import nl.klrnbk.tokensmith.api.service.models.PendingLogin
 import nl.klrnbk.tokensmith.config.TokensmithProperties
 import nl.klrnbk.tokensmith.providers.clients.AuthentikClient
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikApplication
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikProvider
-import nl.klrnbk.tokensmith.providers.clients.models.AuthentikTokenResponse
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikApplication
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikProvider
+import nl.klrnbk.tokensmith.providers.clients.models.responses.AuthentikTokenResponse
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException

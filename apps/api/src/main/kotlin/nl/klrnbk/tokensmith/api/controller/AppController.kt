@@ -8,8 +8,8 @@ import nl.klrnbk.tokensmith.api.controller.docs.AppNotFoundResponse
 import nl.klrnbk.tokensmith.api.controller.docs.InternalErrorResponse
 import nl.klrnbk.tokensmith.api.controller.docs.UnauthorizedResponse
 import nl.klrnbk.tokensmith.api.facade.AppFacade
-import nl.klrnbk.tokensmith.api.models.ApplicationResponse
-import nl.klrnbk.tokensmith.api.models.HistoryEntryResponse
+import nl.klrnbk.tokensmith.api.models.responses.ApplicationResponse
+import nl.klrnbk.tokensmith.api.models.responses.HistoryEntryResponse
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.web.bind.annotation.GetMapping

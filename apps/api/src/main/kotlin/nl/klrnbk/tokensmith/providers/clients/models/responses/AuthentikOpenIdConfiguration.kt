@@ -1,4 +1,4 @@
-package nl.klrnbk.tokensmith.providers.clients.models
+package nl.klrnbk.tokensmith.providers.clients.models.responses
 
 import com.fasterxml.jackson.annotation.JsonAlias
 

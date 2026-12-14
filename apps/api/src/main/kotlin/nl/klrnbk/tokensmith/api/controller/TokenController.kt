@@ -16,10 +16,10 @@ import nl.klrnbk.tokensmith.api.controller.docs.MachineTokenRejectedResponse
 import nl.klrnbk.tokensmith.api.controller.docs.UnauthorizedResponse
 import nl.klrnbk.tokensmith.api.controller.docs.UserTokenRejectedResponse
 import nl.klrnbk.tokensmith.api.facade.TokenFacade
-import nl.klrnbk.tokensmith.api.models.ClaimTokensRequest
-import nl.klrnbk.tokensmith.api.models.TokenResponse
-import nl.klrnbk.tokensmith.api.models.TokenScopesRequest
-import nl.klrnbk.tokensmith.api.models.UserLoginResponse
+import nl.klrnbk.tokensmith.api.models.requests.ClaimTokensRequest
+import nl.klrnbk.tokensmith.api.models.requests.TokenScopesRequest
+import nl.klrnbk.tokensmith.api.models.responses.TokenResponse
+import nl.klrnbk.tokensmith.api.models.responses.UserLoginResponse
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.oauth2.jwt.Jwt

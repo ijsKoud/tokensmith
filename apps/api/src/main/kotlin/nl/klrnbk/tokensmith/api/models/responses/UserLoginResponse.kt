@@ -1,4 +1,4 @@
-package nl.klrnbk.tokensmith.api.models
+package nl.klrnbk.tokensmith.api.models.responses
 
 import io.swagger.v3.oas.annotations.media.Schema
 

@@ -1,6 +1,6 @@
 package nl.klrnbk.tokensmith.api.facade
 
-import nl.klrnbk.tokensmith.api.models.InspectTokenResponse
+import nl.klrnbk.tokensmith.api.models.responses.InspectTokenResponse
 import nl.klrnbk.tokensmith.api.service.InspectService
 import org.springframework.stereotype.Service
 

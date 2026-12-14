@@ -6,10 +6,10 @@ import com.nimbusds.jose.jwk.JWKSet
 import com.nimbusds.jwt.SignedJWT
 import java.text.ParseException
 import java.time.Instant
-import nl.klrnbk.tokensmith.api.models.CheckStatus
-import nl.klrnbk.tokensmith.api.models.InspectTokenResponse
-import nl.klrnbk.tokensmith.api.models.TokenCheck
-import nl.klrnbk.tokensmith.api.models.TokenChecks
+import nl.klrnbk.tokensmith.api.models.other.CheckStatus
+import nl.klrnbk.tokensmith.api.models.other.TokenCheck
+import nl.klrnbk.tokensmith.api.models.other.TokenChecks
+import nl.klrnbk.tokensmith.api.models.responses.InspectTokenResponse
 import nl.klrnbk.tokensmith.providers.clients.AuthentikClient
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service

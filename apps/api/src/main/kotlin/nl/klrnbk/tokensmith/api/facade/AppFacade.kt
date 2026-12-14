@@ -1,7 +1,7 @@
 package nl.klrnbk.tokensmith.api.facade
 
-import nl.klrnbk.tokensmith.api.models.ApplicationResponse
-import nl.klrnbk.tokensmith.api.models.HistoryEntryResponse
+import nl.klrnbk.tokensmith.api.models.responses.ApplicationResponse
+import nl.klrnbk.tokensmith.api.models.responses.HistoryEntryResponse
 import nl.klrnbk.tokensmith.api.service.AccessService
 import nl.klrnbk.tokensmith.api.service.HistoryService
 import org.springframework.security.oauth2.jwt.Jwt

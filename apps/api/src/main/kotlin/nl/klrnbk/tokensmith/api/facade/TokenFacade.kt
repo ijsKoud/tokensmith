@@ -2,9 +2,9 @@ package nl.klrnbk.tokensmith.api.facade
 
 import java.net.URI
 import java.time.Duration
-import nl.klrnbk.tokensmith.api.models.TokenResponse
-import nl.klrnbk.tokensmith.api.models.TokenScopesRequest
-import nl.klrnbk.tokensmith.api.models.UserLoginResponse
+import nl.klrnbk.tokensmith.api.models.requests.TokenScopesRequest
+import nl.klrnbk.tokensmith.api.models.responses.TokenResponse
+import nl.klrnbk.tokensmith.api.models.responses.UserLoginResponse
 import nl.klrnbk.tokensmith.api.service.AccessService
 import nl.klrnbk.tokensmith.api.service.HistoryService
 import nl.klrnbk.tokensmith.api.service.TokenService

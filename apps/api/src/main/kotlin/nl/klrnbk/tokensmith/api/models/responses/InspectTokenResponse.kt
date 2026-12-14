@@ -1,6 +1,7 @@
-package nl.klrnbk.tokensmith.api.models
+package nl.klrnbk.tokensmith.api.models.responses
 
 import io.swagger.v3.oas.annotations.media.Schema
+import nl.klrnbk.tokensmith.api.models.other.TokenChecks
 
 /** Contents of a token, shown whether or not the checks pass. */
 data class InspectTokenResponse(
