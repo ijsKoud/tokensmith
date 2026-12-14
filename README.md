@@ -20,7 +20,7 @@ Without `scopes` you get every scope the application offers. `offline_access` is
 
 ## Code layout
 
-In `apps/api`: `api/controller` (HTTP and Swagger docs), `api/facade` (the flow of a request), `api/service` (the rules), `api/models` (`requests`, `responses`, and `other` for the types inside them), `providers/clients` (Authentik; its `Authentik*` models are split into `responses` and `other`), `providers/datasource` (history), `util`.
+In `apps/api`: `api/controller` (HTTP and Swagger docs), `api/facade` (the flow of a request), `api/service` (the rules), `api/models` (`requests`, `responses`, and `inspection` for the token checks), `providers/clients` (Authentik; its `Authentik*` models are split into `responses` and `nested`), `providers/datasource` (history), `util`.
 
 ## Set up Authentik
 

@@ -6,9 +6,9 @@ import com.nimbusds.jose.jwk.JWKSet
 import com.nimbusds.jwt.SignedJWT
 import java.text.ParseException
 import java.time.Instant
-import nl.klrnbk.tokensmith.api.models.other.CheckStatus
-import nl.klrnbk.tokensmith.api.models.other.TokenCheck
-import nl.klrnbk.tokensmith.api.models.other.TokenChecks
+import nl.klrnbk.tokensmith.api.models.inspection.CheckStatus
+import nl.klrnbk.tokensmith.api.models.inspection.TokenCheck
+import nl.klrnbk.tokensmith.api.models.inspection.TokenChecks
 import nl.klrnbk.tokensmith.api.models.responses.InspectTokenResponse
 import nl.klrnbk.tokensmith.providers.clients.AuthentikClient
 import org.springframework.http.HttpStatus
