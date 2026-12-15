@@ -1,0 +1,6 @@
+# Needs AUTHENTIK_API_TOKEN, OIDC_ISSUER and OIDC_CLIENT_ID in the environment.
+spring.datasource.url: jdbc:postgresql://localhost:5432/tokensmith?user=postgres&password=postgres
+tokensmith:
+  authentik-url: https://auth.home.klrnbk.nl
+  public-url: http://localhost:8080
+  frontend-url: http://localhost:3000/tokens/callback
