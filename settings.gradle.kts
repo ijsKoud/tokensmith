@@ -6,7 +6,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "tokensmith"
+rootProject.name = "kotlin-monorepo-template"
 
 // Every directory with a build.gradle.kts under apps/ and packages/ is a project; no edits needed to add one.
 listOf("apps", "packages").forEach { group ->
